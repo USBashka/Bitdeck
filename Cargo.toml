@@ -1,0 +1,27 @@
+[package]
+name = "bitdeck"
+version = "1.3.0"
+edition = "2021"
+rust-version = "1.85"
+description = "Среда разработки Brainfuck на Rusterize"
+repository = "https://github.com/USBashka/Bitdeck"
+
+[workspace]
+exclude = ["vendor/rusterize"]
+
+[lib]
+name = "rusterize_app"
+
+[[bin]]
+name = "Bitdeck"
+path = "src/main.rs"
+
+[dependencies]
+rusterize = { path = "vendor/rusterize" }
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
